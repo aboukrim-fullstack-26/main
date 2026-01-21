@@ -1,40 +1,47 @@
 <?php
-    require 'header.php';
-    require 'oeuvres.php';
+require __DIR__ . '/header.php';
+require __DIR__ . '/db.php';
 
-    // Si l'URL ne contient pas d'id, on redirige sur la page d'accueil
-    if(empty($_GET['id'])) {
-        header('Location: index.php');
-    }
+$id = (int)($_GET['id'] ?? 0);
+if ($id <= 0) {
+  http_response_code(404);
+  echo '<section class="section"><div class="container"><div class="card"><div class="card__inner"><p class="lead" style="margin:0">Œuvre introuvable.</p></div></div></div></section>';
+  require __DIR__ . '/footer.php';
+  exit;
+}
 
-    $oeuvre = null;
+$pdo = getPDO();
+$stmt = $pdo->prepare('SELECT * FROM oeuvres WHERE id = :id');
+$stmt->execute([':id' => $id]);
+$oeuvre = $stmt->fetch();
 
-    // On parcourt les oeuvres du tableau afin de rechercher celle qui a l'id précisé dans l'URL
-    foreach($oeuvres as $o) {
-        // intval permet de transformer l'id de l'URL en un nombre (exemple : "2" devient 2)
-        if($o['id'] === intval($_GET['id'])) {
-            $oeuvre = $o;
-            break; // On stoppe le foreach si on a trouvé l'oeuvre
-        }
-    }
-
-    // Si aucune oeuvre trouvé, on redirige vers la page d'accueil
-    if(is_null($oeuvre)) {
-        header('Location: index.php');
-    }
+if (!$oeuvre) {
+  http_response_code(404);
+  echo '<section class="section"><div class="container"><div class="card"><div class="card__inner"><p class="lead" style="margin:0">Œuvre introuvable.</p></div></div></div></section>';
+  require __DIR__ . '/footer.php';
+  exit;
+}
 ?>
+<section class="section">
+  <div class="container">
+    <div class="detail">
+      <div class="preview">
+        <img src="<?= htmlspecialchars($oeuvre['image']) ?>" alt="<?= htmlspecialchars($oeuvre['titre']) ?>">
+      </div>
 
-<article id="detail-oeuvre">
-    <div id="img-oeuvre">
-        <img src="<?= $oeuvre['image'] ?>" alt="<?= $oeuvre['titre'] ?>">
-    </div>
-    <div id="contenu-oeuvre">
-        <h1><?= $oeuvre['titre'] ?></h1>
-        <p class="description"><?= $oeuvre['artiste'] ?></p>
-        <p class="description-complete">
-             <?= $oeuvre['description'] ?>
-        </p>
-    </div>
-</article>
+      <div class="panel">
+        <div class="panel__inner">
+          <h1 class="h2"><?= htmlspecialchars($oeuvre['titre']) ?></h1>
+          <p class="meta">Par <strong><?= htmlspecialchars($oeuvre['artiste']) ?></strong></p>
+          <p class="text"><?= nl2br(htmlspecialchars($oeuvre['description'])) ?></p>
 
-<?php require 'footer.php'; ?>
+          <div class="actions" style="margin-top:16px">
+            <a class="btn" href="oeuvres.php">← Retour</a>
+            <a class="btn btn--primary" href="ajouter.php">Ajouter une œuvre</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<?php require __DIR__ . '/footer.php'; ?>
