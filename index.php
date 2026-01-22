@@ -1,16 +1,25 @@
 <?php
-    require 'header.php';
-    require 'oeuvres.php';
+require __DIR__ . '/header.php';
+require __DIR__ . '/db.php';
+
+$pdo = getPDO();
+$stmt = $pdo->query("SELECT id, titre, artiste, image FROM oeuvres ORDER BY created_at DESC LIMIT 6");
+$oeuvres = $stmt->fetchAll();
 ?>
 <div id="liste-oeuvres">
-    <?php foreach($oeuvres as $oeuvre): ?>
-        <article class="oeuvre">
-            <a href="oeuvre.php?id=<?= $oeuvre['id'] ?>">
-                <img src="<?= $oeuvre['image'] ?>" alt="<?= $oeuvre['titre'] ?>">
-                <h2><?= $oeuvre['titre'] ?></h2>
-                <p class="description"><?= $oeuvre['artiste'] ?></p>
-            </a>
-        </article>
-    <?php endforeach; ?>
+  <?php foreach($oeuvres as $oeuvre): ?>
+    <article class="oeuvre">
+      <a href="oeuvre.php?id=<?= (int)$oeuvre['id'] ?>">
+        <img src="<?= esc($oeuvre['image']) ?>" alt="<?= esc($oeuvre['titre']) ?>">
+        <h2><?= esc($oeuvre['titre']) ?></h2>
+        <p class="description"><?= esc($oeuvre['artiste']) ?></p>
+      </a>
+    </article>
+  <?php endforeach; ?>
 </div>
-<?php require 'footer.php'; ?>
+
+<p class="center">
+  <a href="oeuvres.php" class="btn-link">Voir toutes les œuvres →</a>
+</p>
+
+<?php require __DIR__ . '/footer.php'; ?>

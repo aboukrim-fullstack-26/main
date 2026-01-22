@@ -168,3 +168,91 @@ input[type="submit"] {
         gap: 0;
     }
 }
+
+/* =====================================================
+   Extensions (admin, pagination, boutons) – thème original
+   ===================================================== */
+.page-wrap{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 10px;
+}
+.center{
+  text-align: center;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.search-input{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  min-width:280px;
+}
+.btn-primary{
+  padding:10px 14px;
+  border-radius:8px;
+  border:0;
+  background:#000;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn{
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  background:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn-link{
+  font-weight:600;
+}
+.pagination{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin: 28px 0;
+}
+.table-admin{
+  width:100%;
+  border-collapse:collapse;
+}
+.table-admin th,
+.table-admin td{
+  border-bottom:1px solid #ddd;
+  padding:10px;
+  text-align:left;
+}
+.alert{
+  max-width: 500px;
+  margin: 10px auto 0;
+  padding: 10px 12px;
+  border:1px solid #ddd;
+  background:#fafafa;
+}
+.small{
+  font-size: 12px;
+}
+
+
+.error-text{
+  max-width: 900px;
+  margin: 20px auto;
+  color: #b00020;
+  font-weight:600;
+  padding:0 10px;
+}
+.actions-row{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.mt-16{ margin-top:16px; }
+.mt-24{ margin-top:24px; }
