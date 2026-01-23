@@ -1,40 +1,42 @@
 <?php
-    require 'header.php';
-    require 'oeuvres.php';
+require __DIR__ . '/header.php';
+require __DIR__ . '/db.php';
 
-    // Si l'URL ne contient pas d'id, on redirige sur la page d'accueil
-    if(empty($_GET['id'])) {
-        header('Location: index.php');
-    }
+$id = (int)($_GET['id'] ?? 0);
+if ($id <= 0) {
+  header('Location: index.php');
+  exit;
+}
 
-    $oeuvre = null;
+$pdo = getPDO();
+$stmt = $pdo->prepare("SELECT id, titre, artiste, image, description FROM oeuvres WHERE id = :id");
+$stmt->execute([':id' => $id]);
+$oeuvre = $stmt->fetch();
 
-    // On parcourt les oeuvres du tableau afin de rechercher celle qui a l'id précisé dans l'URL
-    foreach($oeuvres as $o) {
-        // intval permet de transformer l'id de l'URL en un nombre (exemple : "2" devient 2)
-        if($o['id'] === intval($_GET['id'])) {
-            $oeuvre = $o;
-            break; // On stoppe le foreach si on a trouvé l'oeuvre
-        }
-    }
-
-    // Si aucune oeuvre trouvé, on redirige vers la page d'accueil
-    if(is_null($oeuvre)) {
-        header('Location: index.php');
-    }
+if (!$oeuvre) {
+  echo '<main class="page-wrap">';
+  echo '<h1>Œuvre introuvable</h1>';
+  echo '<p>Cette œuvre n\'existe pas (ou a été supprimée).</p>';
+  echo '<p><a href="index.php">Retour à l\'accueil</a></p>';
+  echo '</main>';
+  require __DIR__ . '/footer.php';
+  exit;
+}
 ?>
-
 <article id="detail-oeuvre">
-    <div id="img-oeuvre">
-        <img src="<?= $oeuvre['image'] ?>" alt="<?= $oeuvre['titre'] ?>">
-    </div>
-    <div id="contenu-oeuvre">
-        <h1><?= $oeuvre['titre'] ?></h1>
-        <p class="description"><?= $oeuvre['artiste'] ?></p>
-        <p class="description-complete">
-             <?= $oeuvre['description'] ?>
-        </p>
-    </div>
+  <div id="conteneur-img-oeuvre">
+    <img src="<?= esc($oeuvre['image']) ?>" alt="<?= esc($oeuvre['titre']) ?>">
+  </div>
+
+  <div id="conteneur-infos-oeuvre">
+    <h1><?= esc($oeuvre['titre']) ?></h1>
+    <p class="description"><?= esc($oeuvre['artiste']) ?></p>
+    <p><?= nl2br(esc($oeuvre['description'])) ?></p>
+
+    <p class="mt-24">
+      <a href="oeuvres.php">← Retour à la galerie</a>
+    </p>
+  </div>
 </article>
 
-<?php require 'footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

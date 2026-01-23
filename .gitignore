@@ -1,0 +1,12 @@
+# Ignore config local
+config.php
+
+# Uploads (fichiers ajoutés par l'utilisateur)
+uploads/*
+!uploads/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
